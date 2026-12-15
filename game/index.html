@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twin Pictures — Spot the Difference</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="app">
+  <header id="hud">
+    <div class="brand">
+      <div id="logo" aria-hidden="true"><span class="ring r1"></span><span class="ring r2"></span></div>
+      <div>
+        <h1>Twin Pictures</h1>
+        <p id="level-name">Level 1 · Lantern Market</p>
+      </div>
+    </div>
+    <div class="stat" id="remaining-stat">
+      <span class="stat-num" id="remaining">7</span>
+      <span class="stat-label">differences<br>remaining</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num" id="found">0 / 7</span>
+      <span class="stat-label">found</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num" id="score">0</span>
+      <span class="stat-label">score</span>
+    </div>
+    <div class="stat timer-stat">
+      <span class="stat-num" id="timer">2:30</span>
+      <span class="stat-label">time left</span>
+      <div id="timer-bar"><div id="timer-fill"></div></div>
+    </div>
+    <nav id="level-picker" aria-label="Choose level">
+      <button data-level="0" class="level-btn active">1<span>Lantern Market</span></button>
+      <button data-level="1" class="level-btn">2<span>Harbor Light</span></button>
+      <button data-level="2" class="level-btn">3<span>Snowy Cabin</span></button>
+    </nav>
+  </header>
+
+  <main id="stage-wrap">
+    <canvas id="stage" width="1240" height="548" aria-label="Two near-identical pictures side by side. Click a difference in either picture."></canvas>
+    <div id="overlay" hidden>
+      <div id="overlay-card">
+        <p id="overlay-kicker">Level complete</p>
+        <h2 id="overlay-title">Every difference found!</h2>
+        <div id="stars" aria-hidden="true">★★★</div>
+        <p id="overlay-text"></p>
+        <div id="overlay-actions">
+          <button id="overlay-primary">Next level →</button>
+          <button id="overlay-secondary">Play again</button>
+        </div>
+      </div>
+    </div>
+    <div id="toast" role="status" aria-live="polite"></div>
+  </main>
+
+  <footer id="controls">
+    <div id="pips" aria-label="Progress"></div>
+    <div class="control-group">
+      <button id="hint-btn">💡 Hint <span id="hints-left">×3</span> <kbd>H</kbd></button>
+      <button id="pause-btn">⏸ Pause <kbd>P</kbd></button>
+      <button id="restart-btn">↻ Restart <kbd>R</kbd></button>
+      <button id="sound-btn">🔊 Sound <kbd>M</kbd></button>
+    </div>
+    <p id="help">Click a difference in <b>either</b> picture · wrong clicks cost 5s · <kbd>←↑↓→</kbd> move magnifier, <kbd>Enter</kbd> mark</p>
+  </footer>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
